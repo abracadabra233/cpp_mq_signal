@@ -1,0 +1,143 @@
+{
+    "version": 8,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 21,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "ninja-multi-vcpkg",
+            "displayName": "Ninja Multi-Config",
+            "description": "Configure with vcpkg toolchain and generate Ninja project files for all configurations",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "generator": "Ninja Multi-Config",
+            "toolchainFile": "/home/wx/tools/vcpkg/scripts/buildsystems/vcpkg.cmake"
+        },
+        {
+            "name": "aarch64",
+            "inherits": "ninja-multi-vcpkg",
+            "environment": {
+                "VCPKG_TRIPLET": "arm64-linux"
+            },
+            "cacheVariables": {
+                "VCPKG_TARGET_TRIPLET": "arm64-linux",
+                "CMAKE_C_COMPILER": "aarch64-linux-gnu-gcc",
+                "CMAKE_CXX_COMPILER": "aarch64-linux-gnu-g++",
+                "CMAKE_AR": "/usr/bin/aarch64-linux-gnu-ar",
+                "CMAKE_RANLIB": "/usr/bin/aarch64-linux-gnu-ranlib"
+            }
+        },
+        {
+            "name": "x86_64",
+            "inherits": "ninja-multi-vcpkg",
+            "environment": {
+                "VCPKG_TRIPLET": "x64-linux"
+            },
+            "cacheVariables": {
+                "VCPKG_TARGET_TRIPLET": "x64-linux"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "release-x86_64",
+            "displayName": "Build (Release)",
+            "description": "Build with Ninja/vcpkg (Release)",
+            "configurePreset": "x86_64",
+            "configuration": "Release"
+        },
+        {
+            "name": "release-aarch64",
+            "displayName": "Build (Release)",
+            "description": "Build with Ninja/vcpkg (Release)",
+            "configurePreset": "aarch64",
+            "configuration": "Release"
+        },
+        {
+            "name": "ninja-vcpkg-debug",
+            "configurePreset": "ninja-multi-vcpkg",
+            "displayName": "Build (Debug)",
+            "description": "Build with Ninja/vcpkg (Debug)",
+            "configuration": "Debug"
+        },
+        {
+            "name": "ninja-vcpkg",
+            "configurePreset": "ninja-multi-vcpkg",
+            "displayName": "Build",
+            "description": "Build with Ninja/vcpkg",
+            "hidden": true
+        },
+        {
+            "name": "ninja-vcpkg-check-format",
+            "configurePreset": "ninja-multi-vcpkg",
+            "displayName": "Build",
+            "targets": [
+                "check-format"
+            ],
+            "description": "Build with Ninja/vcpkg check-format"
+        },
+        {
+            "name": "ninja-vcpkg-format",
+            "configurePreset": "ninja-multi-vcpkg",
+            "displayName": "Build",
+            "targets": [
+                "format"
+            ],
+            "description": "Build with Ninja/vcpkg format"
+        }
+    ],
+    "workflowPresets": [
+        {
+            "name": "format",
+            "steps": [
+                {
+                    "name": "ninja-multi-vcpkg",
+                    "type": "configure"
+                },
+                {
+                    "name": "ninja-vcpkg-format",
+                    "type": "build"
+                }
+            ]
+        },
+        {
+            "name": "check-format",
+            "steps": [
+                {
+                    "name": "ninja-multi-vcpkg",
+                    "type": "configure"
+                },
+                {
+                    "name": "ninja-vcpkg-check-format",
+                    "type": "build"
+                }
+            ]
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "test-ninja-vcpkg",
+            "configurePreset": "ninja-multi-vcpkg",
+            "hidden": true
+        },
+        {
+            "name": "test-debug",
+            "description": "Test (Debug)",
+            "displayName": "Test (Debug)",
+            "configuration": "Debug",
+            "inherits": [
+                "test-ninja-vcpkg"
+            ]
+        },
+        {
+            "name": "test-release",
+            "description": "Test (Release)",
+            "displayName": "Test (Release)",
+            "configuration": "Release",
+            "inherits": [
+                "test-ninja-vcpkg"
+            ]
+        }
+    ]
+}
