@@ -22,7 +22,6 @@ target_include_directories(mq_signal
 
 target_link_libraries(mq_signal
     PUBLIC
-        Threads::Threads
         unofficial::mosquitto::mosquitto
         nlohmann_json::nlohmann_json
 )

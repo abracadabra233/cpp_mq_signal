@@ -31,7 +31,7 @@ void eventHandlerThread(std::shared_ptr<Signal> signal,
           // MQTT 连接成功
           break;
         case SignalEvent::Type::Disconnected:
-          // MQTT 连接断开，退出循环
+          // MQTT 连接断开，退出循环，也可以不急着退出，mqtt会自动重连，连上会再度触发 Connected 事件
           should_exit = true;
           break;
         case SignalEvent::Type::RemoteOnline: {
